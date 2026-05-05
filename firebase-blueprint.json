@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Company employee profiles",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "email": { "type": "string" },
+        "department": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "avatar": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["firstName", "lastName", "employeeId", "email", "isAdmin"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Recognition categories",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "enum": ["performance", "culture", "system", "recognition"] },
+        "color": { "enum": ["green", "orange", "blue", "black"] },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "color", "order"]
+    },
+    "Highlight": {
+      "title": "Highlight",
+      "description": "Recognition card on the board",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "userId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isSpotlight": { "type": "boolean" },
+        "reactions": {
+          "type": "object",
+          "properties": {
+            "fire": { "type": "array", "items": { "type": "string" } },
+            "handshake": { "type": "array", "items": { "type": "string" } },
+            "bulb": { "type": "array", "items": { "type": "string" } },
+            "heart": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "required": ["title", "employeeName", "userId", "categoryId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Anonymous comments on highlights",
+      "type": "object",
+      "properties": {
+        "highlightId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "anonymousEmoji": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["highlightId", "authorId", "authorName", "text", "anonymousEmoji", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notifications for platform activities",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["highlight", "reaction", "comment"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "highlightId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "message", "highlightId", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles by UID"
+    },
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Global categories"
+    },
+    "/highlights/{highlightId}": {
+      "schema": "Highlight",
+      "description": "The main board cards"
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Top-level comments associated with highlights"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    }
+  }
+}
